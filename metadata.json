@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix STORM BREAKERS (STB)",
+  "description": "Free Fire Tournament \u0026 Esports Arena with bKash, Nagad \u0026 Rocket payment gateways and full Admin Console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

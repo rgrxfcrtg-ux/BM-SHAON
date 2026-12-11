@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private player account, Free Fire profile, and BDT wallet balances.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ffUid": { "type": "string", "minLength": 0, "maxLength": 20, "pattern": "^([0-9]{4,20})?$" },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "balance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "totalDeposit": { "type": "number" },
+        "totalWithdraw": { "type": "number" },
+        "totalKills": { "type": "number" },
+        "totalWins": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "referralCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referredBy": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "banned": { "type": "boolean" },
+        "lastClaimId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "fullName", "ffName", "ffUid", "phone", "email",
+        "balance", "winningBalance", "totalDeposit", "totalWithdraw",
+        "totalKills", "totalWins", "matchesPlayed", "referralCode",
+        "referredBy", "banned", "createdAt", "updatedAt"
+      ]
+    },
+    "PlayerPublic": {
+      "title": "PlayerPublic",
+      "description": "Non-PII public leaderboard stats for a player.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ffUid": { "type": "string", "minLength": 0, "maxLength": 20, "pattern": "^([0-9]{4,20})?$" },
+        "totalKills": { "type": "number" },
+        "totalWins": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ffName", "ffUid", "totalKills", "totalWins", "totalEarnings", "matchesPlayed", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin role assignment record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire tournament event metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "gameMode": { "type": "string", "enum": ["BR Solo", "BR Duo", "BR Squad", "Clash Squad", "Lone Wolf"] },
+        "map": { "type": "string", "enum": ["Bermuda", "Purgatory", "Kalahari", "Alpine", "Nextera"] },
+        "entryFee": { "type": "number" },
+        "perKillPrize": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "maxSlots": { "type": "number" },
+        "joinedSlots": { "type": "number" },
+        "matchTime": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "scheduledAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed", "cancelled"] },
+        "rules": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "hasRoomCredentials": { "type": "boolean" },
+        "winnerName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 150000 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "gameMode", "map", "entryFee", "perKillPrize", "prizePool",
+        "maxSlots", "joinedSlots", "matchTime", "status", "rules",
+        "hasRoomCredentials", "winnerName", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "TournamentRoomSecret": {
+      "title": "TournamentRoomSecret",
+      "description": "Restricted Room ID and Password visible only to joined players and admins.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "roomPass": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomPass", "note", "updatedAt"]
+    },
+    "TournamentRegistration": {
+      "title": "TournamentRegistration",
+      "description": "Player registration and match result record inside a tournament.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ffName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ffUid": { "type": "string", "minLength": 0, "maxLength": 20, "pattern": "^([0-9]{4,20})?$" },
+        "squadMembers": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "slotNumber": { "type": "number" },
+        "entryFeePaid": { "type": "number" },
+        "kills": { "type": "number" },
+        "prizeWon": { "type": "number" },
+        "placement": { "type": "number" },
+        "resultStatus": { "type": "string", "enum": ["registered", "awarded", "disqualified"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId", "tournamentTitle", "userId", "ffName", "ffUid",
+        "squadMembers", "slotNumber", "entryFeePaid", "kills", "prizeWon",
+        "placement", "resultStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Deposit, withdraw, entry fee, and prize transactions across bKash, Nagad, Rocket, and Wallet.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["deposit", "withdraw", "entry_fee", "prize_win", "refund"] },
+        "gateway": { "type": "string", "enum": ["bkash", "nagad", "rocket", "wallet"] },
+        "amount": { "type": "number" },
+        "charge": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "senderOrAccountNumber": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "trxId": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed"] },
+        "adminNote": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "referenceId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "userName", "type", "gateway", "amount", "charge", "netAmount",
+        "senderOrAccountNumber", "trxId", "status", "adminNote", "referenceId",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global payment gateway numbers, limits, notice banner, and helpline links.",
+      "type": "object",
+      "properties": {
+        "bkashNumber": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "bkashType": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "nagadNumber": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "nagadType": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "rocketNumber": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "rocketType": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "minDeposit": { "type": "number" },
+        "minWithdraw": { "type": "number" },
+        "withdrawFeePercent": { "type": "number" },
+        "noticeBanner": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "telegramLink": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "supportPhone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "bannerImages": { "type": "array", "maxItems": 6, "items": { "type": "string", "maxLength": 150000 } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bkashNumber", "bkashType", "nagadNumber", "nagadType",
+        "rocketNumber", "rocketType", "minDeposit", "minWithdraw",
+        "withdrawFeePercent", "noticeBanner", "telegramLink", "supportPhone", "updatedAt"
+      ]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Player support or match dispute ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "adminReply": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "subject", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "PaymentVerification": {
+      "title": "PaymentVerification",
+      "description": "Verified bKash, Nagad, and Rocket SMS/TrxID records for instant Auto Add Money.",
+      "type": "object",
+      "properties": {
+        "verifId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gateway": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "trxId": { "type": "string", "minLength": 4, "maxLength": 60, "pattern": "^[A-Za-z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "senderNumber": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "rawSms": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["unclaimed", "claimed"] },
+        "claimedBy": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "claimedTxId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "verifId", "gateway", "trxId", "amount", "senderNumber", "rawSms",
+        "status", "claimedBy", "claimedTxId", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Real-time broadcast and match/room update notifications pushed to players.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "category": { "type": "string", "enum": ["match", "room", "payment", "system"] },
+        "tournamentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "tournamentId", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private player profiles and wallet balances."
+    },
+    "/users/{userId}/joined_matches/{tournamentId}": {
+      "schema": { "$ref": "#/entities/TournamentRegistration" },
+      "description": "Index-free mirror of a player's joined tournaments and match results."
+    },
+    "/players_public/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerPublic" },
+      "description": "Non-PII public leaderboard stats."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin role registry."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Free Fire tournaments and match schedules."
+    },
+    "/tournaments/{tournamentId}/secrets/{secretId}": {
+      "schema": { "$ref": "#/entities/TournamentRoomSecret" },
+      "description": "Private Room ID & Password gated to joined players and admins."
+    },
+    "/tournaments/{tournamentId}/registrations/{userId}": {
+      "schema": { "$ref": "#/entities/TournamentRegistration" },
+      "description": "Player registrations and kill/prize results per tournament."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "bKash, Nagad, Rocket deposits/withdrawals and wallet ledger."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Payment gateway numbers and global notice configuration."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Player helpline and dispute tickets."
+    },
+    "/payment_verifications/{verifId}": {
+      "schema": { "$ref": "#/entities/PaymentVerification" },
+      "description": "Verified gateway TrxID/SMS pool for instant Auto Add Money claims."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Real-time top-banner notifications for match updates and admin broadcasts."
+    }
+  }
+}

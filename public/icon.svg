@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="stbBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="stbBolt" x1="180" y1="110" x2="340" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#stbBg)" />
+  <path
+    d="M256 64L416 124V248C416 346 346 420 256 448C166 420 96 346 96 248V124L256 64Z"
+    fill="#1E1B4B"
+    fill-opacity="0.72"
+    stroke="#818CF8"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M286 124L188 264H254L226 388L324 248H258L286 124Z"
+    fill="url(#stbBolt)"
+    stroke="#FEF3C7"
+    stroke-width="8"
+    stroke-linejoin="round"
+  />
+</svg>
